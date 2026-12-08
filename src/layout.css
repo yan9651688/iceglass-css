@@ -1,0 +1,86 @@
+/* Iceglass CSS — Responsive Layouts & Grids */
+@layer ig.layout {
+  .ig-wrap {
+    width: min(100%, var(--ig-container));
+    margin-inline: auto;
+    padding-inline: 36px;
+  }
+
+  .ig-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(420px, .94fr);
+    align-items: center;
+    gap: 44px;
+    min-height: 492px;
+    padding: 24px 0 28px;
+  }
+
+  .ig-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .ig-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; list-style: none; padding: 0; }
+  .ig-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+
+  .ig-docs-shell {
+    width: min(100%, 1240px);
+    margin-inline: auto;
+    padding: 24px 28px 64px;
+    display: grid;
+    grid-template-columns: 236px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+
+  @media (max-width: 1120px) {
+    .ig-wrap,
+    .ig-nav-inner { padding-inline: 24px; }
+    .ig-hero { grid-template-columns: minmax(0, 1fr) minmax(350px, .92fr); gap: 28px; min-height: 0; }
+    .ig-grid-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 920px) {
+    .ig-nav { display: none; }
+    .ig-hero { grid-template-columns: 1fr; padding: 24px 0; gap: 28px; }
+    .ig-grid-2,
+    .ig-grid-3 { grid-template-columns: 1fr; }
+    .ig-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ig-docs-shell { grid-template-columns: 1fr; padding: 18px 20px 48px; }
+    .ig-toc { position: static; }
+    .ig-panel { padding: 24px 22px; }
+  }
+
+  @media (max-width: 640px) {
+    .ig-wrap,
+    .ig-nav-inner { padding-inline: 18px; }
+    .ig-nav-inner { height: 66px; }
+    .ig-title { font-size: clamp(30px, 9vw, 40px); }
+    .ig-actions .ig-btn { flex: 1 1 100%; }
+    .ig-grid-4 { grid-template-columns: 1fr; }
+    .ig-article { padding: 22px 18px 28px; }
+
+    /* Mobile stage collapses floating chips into a clean 2x2 grid */
+    .ig-stage {
+      min-height: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .ig-stage-card {
+      order: -1;
+      grid-column: 1 / -1;
+      width: 100%;
+      padding: 22px 20px;
+    }
+
+    .ig-chip {
+      position: static;
+      transform: none;
+      white-space: normal;
+      justify-content: flex-start;
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 12px;
+      box-shadow: var(--ig-shadow-sm);
+    }
+  }
+}

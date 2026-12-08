@@ -1,0 +1,29 @@
+{
+  "name": "iceglass-css",
+  "version": "1.0.0",
+  "description": "Zero-JS, layered pure CSS design system in an ice-lavender & cobalt editorial aesthetic for modern AI workspaces, docs, and strict-CSP SPAs.",
+  "license": "MIT",
+  "style": "dist/iceglass.min.css",
+  "exports": {
+    ".": "./dist/iceglass.min.css",
+    "./full": "./dist/iceglass.css",
+    "./tokens": "./dist/iceglass.tokens.css",
+    "./src": "./src/index.css"
+  },
+  "files": [
+    "dist",
+    "src",
+    "adapters",
+    "templates"
+  ],
+  "keywords": [
+    "css",
+    "design-system",
+    "glassmorphism",
+    "dark-mode",
+    "zero-js",
+    "csp",
+    "ai-workspace",
+    "sub2api"
+  ]
+}

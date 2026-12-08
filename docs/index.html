@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Iceglass CSS — Ice-Lavender Editorial CSS Design System</title>
+  <meta name="description" content="Zero-JS, layered pure CSS design system in an ice-lavender & cobalt editorial aesthetic. Light/dark parity, 4 accent presets, templates, and a strict-CSP SPA fragment.">
+  <link rel="stylesheet" href="./dist/iceglass.min.css">
+  <style>
+    .demo-swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    .demo-swatch { padding: 14px; border-radius: 14px; border: 1px solid var(--ig-line); background: var(--ig-surface); font-size: 12.5px; }
+    .demo-swatch i { display: block; height: 48px; border-radius: 10px; margin-bottom: 10px; border: 1px solid var(--ig-line); }
+    .demo-swatch b { display: block; color: var(--ig-ink); }
+    .demo-swatch span { color: var(--ig-ink-3); font-family: var(--ig-font-mono); font-size: 11.5px; }
+    .demo-accents { display: inline-flex; align-items: center; gap: 6px; padding: 4px; border-radius: 999px; background: var(--ig-surface-soft); border: 1px solid var(--ig-line); }
+    .demo-accent-btn { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; padding: 0; }
+    .demo-accent-btn.is-active { border-color: var(--ig-ink); transform: scale(1.08); }
+    @media (max-width: 720px) { .demo-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+  <header class="ig-topbar">
+    <div class="ig-nav-inner">
+      <a class="ig-brand" href="./index.html">
+        <span class="ig-brand-mark">I</span>
+        <span>Iceglass <b>CSS</b></span>
+      </a>
+      <nav class="ig-nav" aria-label="Primary">
+        <a href="#templates">Templates</a>
+        <a href="#tokens">Tokens</a>
+        <a href="#sub2api">CSP Theme</a>
+      </nav>
+      <div class="ig-tools">
+        <div class="demo-accents" role="group" aria-label="Accent color">
+          <button class="demo-accent-btn is-active" data-accent="" style="background:#3354f4" title="Cobalt" aria-label="Cobalt accent"></button>
+          <button class="demo-accent-btn" data-accent="iris" style="background:#6344e6" title="Iris" aria-label="Iris accent"></button>
+          <button class="demo-accent-btn" data-accent="emerald" style="background:#0d7a5f" title="Emerald" aria-label="Emerald accent"></button>
+          <button class="demo-accent-btn" data-accent="rose" style="background:#c82d63" title="Rose" aria-label="Rose accent"></button>
+        </div>
+        <button class="ig-btn ig-btn-outline ig-btn-sm" id="ig-theme-btn" type="button">Dark</button>
+        <a class="ig-btn ig-btn-dark ig-btn-pill ig-btn-sm" href="https://github.com/yan9651688/iceglass-css" target="_blank" rel="noopener noreferrer">GitHub →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="ig-wrap">
+    <section class="ig-hero">
+      <div>
+        <h1 class="ig-title">
+          Ice-lavender calm,<br>
+          pure CSS for<br>
+          <span class="ig-underline">AI workspaces.</span>
+        </h1>
+        <p class="ig-lead">Zero JS, CSS @layer native, light &amp; dark parity in one tiny file.</p>
+        <div class="ig-actions">
+          <a class="ig-btn ig-btn-dark" href="#install">Quick Start →</a>
+          <a class="ig-btn ig-btn-outline" href="./templates/landing.html">Live Templates</a>
+        </div>
+      </div>
+
+      <div class="ig-stage" aria-label="Iceglass live card preview">
+        <div class="ig-chip ig-chip-tl">✦ 0 !important</div>
+        <div class="ig-chip ig-chip-tr">
+          <div>
+            <strong>CSS @layer</strong><br>
+            <small style="color:var(--ig-ink-3);font-weight:500;">Clean cascade</small>
+          </div>
+        </div>
+
+        <div class="ig-stage-card">
+          <div class="ig-stage-head">
+            <div>
+              <span class="ig-pill ig-pill-accent">ICEGLASS CSS</span>
+              <h2>Drop-in elegance,<br>zero runtime JS</h2>
+            </div>
+            <div class="ig-ring"><span>MIT</span></div>
+          </div>
+
+          <div class="ig-stage-row">
+            <div>
+              <strong>Tokens · Components · Templates</strong>
+              <small>Works with plain HTML &amp; Tailwind v4</small>
+            </div>
+          </div>
+
+          <div class="ig-stage-meta">
+            <span class="ig-pill ig-pill-dark"><span class="ig-dot"></span>WCAG AA Verified</span>
+            <span>4.7 KB gzip</span>
+          </div>
+
+          <div class="ig-progress"><i></i></div>
+
+          <button class="ig-btn ig-btn-primary" id="ig-copy-cdn" style="width:100%" type="button">Copy Stylesheet Tag</button>
+        </div>
+
+        <a class="ig-chip ig-chip-bl" href="./templates/docs.html">Docs Template</a>
+        <a class="ig-chip ig-chip-br" href="./templates/gallery.html">Gallery Template</a>
+      </div>
+    </section>
+
+    <section class="ig-panel" id="install">
+      <div class="ig-panel-head">
+        <h2>Quick Start</h2>
+        <span class="ig-pill ig-pill-warm">Zero Build</span>
+      </div>
+      <div class="ig-code" style="margin:0">
+        <div class="ig-code-head">
+          <span>HTML</span>
+          <button class="ig-btn ig-btn-sm" style="background:rgba(255,255,255,.12);color:#fff;min-height:28px;padding:4px 10px" id="ig-copy-snippet" type="button">Copy</button>
+        </div>
+        <pre><code id="ig-snippet">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yan9651688/iceglass-css@main/dist/iceglass.min.css"&gt;</code></pre>
+      </div>
+    </section>
+
+    <section class="ig-panel" id="templates">
+      <div class="ig-panel-head">
+        <h2>Ready Templates</h2>
+        <span class="ig-pill ig-pill-soft">Single CSS File</span>
+      </div>
+      <div class="ig-grid-3">
+        <a class="ig-card" href="./templates/landing.html">
+          <span class="ig-step-num">01</span>
+          <h3>Workspace Landing</h3>
+          <p>Glass hero card, floating chips, and three-step grid.</p>
+        </a>
+        <a class="ig-card" href="./templates/docs.html">
+          <span class="ig-step-num">02</span>
+          <h3>Two-Column Docs</h3>
+          <p>Sticky TOC, tables, callouts, and dark-ready code blocks.</p>
+        </a>
+        <a class="ig-card" href="./templates/gallery.html">
+          <span class="ig-step-num">03</span>
+          <h3>Inspiration Gallery</h3>
+          <p>Search bar, filter chips, 4-column cards, and pagination.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="ig-panel" id="tokens">
+      <div class="ig-panel-head">
+        <h2>Color System</h2>
+        <span class="ig-pill ig-pill-accent">Light &amp; Dark Parity</span>
+      </div>
+      <div class="demo-swatches">
+        <div class="demo-swatch"><i style="background:var(--ig-bg)"></i><b>Canvas</b><span>--ig-bg</span></div>
+        <div class="demo-swatch"><i style="background:var(--ig-ink)"></i><b>Ink</b><span>--ig-ink</span></div>
+        <div class="demo-swatch"><i style="background:var(--ig-primary)"></i><b>Primary</b><span>--ig-primary</span></div>
+        <div class="demo-swatch"><i style="background:var(--ig-accent)"></i><b>Lavender</b><span>--ig-accent</span></div>
+        <div class="demo-swatch"><i style="background:var(--ig-warm)"></i><b>Warm Gold</b><span>--ig-warm</span></div>
+      </div>
+    </section>
+
+    <section class="ig-panel" id="sub2api">
+      <div class="ig-panel-head">
+        <h2>Strict-CSP SPA Theme Pack</h2>
+        <a class="ig-link" href="./adapters/sub2api-home/index.fragment.html">Preview Fragment →</a>
+      </div>
+      <div class="ig-grid-2">
+        <div class="ig-card">
+          <h3>Zero &lt;script&gt; · Zero Leakage</h3>
+          <p>Scoped under <code>.ig-scope</code> for Sub2API, New API, or any locked-down SPA custom home field.</p>
+        </div>
+        <div class="ig-card">
+          <h3>Host-Safe Contrast</h3>
+          <p>High-specificity anchor button rules prevent host Tailwind preflight from overriding button text.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="ig-footer">
+      <span>MIT License · Iceglass CSS</span>
+      <div class="ig-footer-links">
+        <a href="./templates/landing.html">Landing</a>
+        <a href="./templates/docs.html">Docs</a>
+        <a href="./templates/gallery.html">Gallery</a>
+        <a href="./adapters/sub2api-home/index.fragment.html">Sub2API Theme</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('ig-theme-btn');
+    const syncTheme = () => { themeBtn.textContent = root.classList.contains('dark') ? 'Light' : 'Dark'; };
+    themeBtn.addEventListener('click', () => { root.classList.toggle('dark'); syncTheme(); });
+
+    document.querySelectorAll('.demo-accent-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.accent;
+        if (val) root.setAttribute('data-ig-accent', val);
+        else root.removeAttribute('data-ig-accent');
+        document.querySelectorAll('.demo-accent-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+      });
+    });
+
+    async function copySnippet(btn) {
+      const code = document.getElementById('ig-snippet').textContent;
+      const old = btn.textContent;
+      try { await navigator.clipboard.writeText(code); btn.textContent = 'Copied!'; }
+      catch { btn.textContent = 'Select & Copy'; }
+      setTimeout(() => { btn.textContent = old; }, 1400);
+    }
+    document.getElementById('ig-copy-cdn').addEventListener('click', function () { copySnippet(this); });
+    document.getElementById('ig-copy-snippet').addEventListener('click', function () { copySnippet(this); });
+  </script>
+</body>
+</html>

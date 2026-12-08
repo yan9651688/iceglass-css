@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Iceglass — Gallery Template</title>
+  <link rel="stylesheet" href="../dist/iceglass.min.css">
+</head>
+<body>
+  <header class="ig-topbar">
+    <div class="ig-nav-inner">
+      <a class="ig-brand" href="./landing.html">
+        <span class="ig-brand-mark">A</span>
+        <span>Aura <b>Gallery</b></span>
+      </a>
+      <nav class="ig-nav" aria-label="Primary">
+        <a href="./landing.html">Workspace</a>
+        <a href="./gallery.html" class="is-active">Gallery</a>
+        <a href="./docs.html">Docs</a>
+      </nav>
+      <div class="ig-tools">
+        <button class="ig-btn ig-btn-outline ig-btn-sm" type="button" onclick="document.documentElement.classList.toggle('dark')">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ig-wrap" style="padding-top:24px;padding-bottom:48px;">
+    <section class="ig-panel" style="margin-top:0;padding:18px 22px;">
+      <div class="ig-panel-head" style="margin-bottom:0;">
+        <h2>Visual Inspiration</h2>
+        <span class="ig-pill ig-pill-accent">1,240 items</span>
+      </div>
+    </section>
+
+    <div class="ig-toolbar">
+      <div class="ig-search">
+        <input type="search" placeholder="Search styles or prompts…" aria-label="Search prompts">
+      </div>
+      <div class="ig-filter-group">
+        <button class="ig-filter-chip is-active" type="button">All</button>
+        <button class="ig-filter-chip" type="button">Editorial</button>
+        <button class="ig-filter-chip" type="button">Product 3D</button>
+        <button class="ig-filter-chip" type="button">Illustration</button>
+      </div>
+    </div>
+
+    <div class="ig-grid-4">
+      <article class="ig-media-card">
+        <div class="ig-media-thumb" style="background:linear-gradient(135deg,#dce6ff,#ece4ff 55%,#fff1cc);"></div>
+        <div class="ig-media-body">
+          <h3>Frosted Glass Studio</h3>
+          <p>Soft ambient daylight over layered translucent acrylic sheets.</p>
+          <div class="ig-media-actions">
+            <button class="ig-btn ig-btn-primary ig-btn-sm" style="flex:1" type="button">Use Prompt</button>
+            <button class="ig-btn ig-btn-outline ig-btn-sm" type="button">Inspect</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="ig-media-card">
+        <div class="ig-media-thumb" style="background:linear-gradient(135deg,#c7d7ff,#a5b4fc 60%,#6366f1);"></div>
+        <div class="ig-media-body">
+          <h3>Cobalt Night Architecture</h3>
+          <p>Clean geometric skyline under deep sapphire twilight.</p>
+          <div class="ig-media-actions">
+            <button class="ig-btn ig-btn-primary ig-btn-sm" style="flex:1" type="button">Use Prompt</button>
+            <button class="ig-btn ig-btn-outline ig-btn-sm" type="button">Inspect</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="ig-media-card">
+        <div class="ig-media-thumb" style="background:linear-gradient(135deg,#fde8c8,#f6c750 52%,#f59e0b);"></div>
+        <div class="ig-media-body">
+          <h3>Warm Ceramic Tabletop</h3>
+          <p>Editorial product still life with soft diffused morning sun.</p>
+          <div class="ig-media-actions">
+            <button class="ig-btn ig-btn-primary ig-btn-sm" style="flex:1" type="button">Use Prompt</button>
+            <button class="ig-btn ig-btn-outline ig-btn-sm" type="button">Inspect</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="ig-media-card">
+        <div class="ig-media-thumb" style="background:linear-gradient(135deg,#d1fae5,#6ee7b7 52%,#3b82f6);"></div>
+        <div class="ig-media-body">
+          <h3>Botanical Watercolor</h3>
+          <p>Hand-painted textured paper scene with delicate ink lines.</p>
+          <div class="ig-media-actions">
+            <button class="ig-btn ig-btn-primary ig-btn-sm" style="flex:1" type="button">Use Prompt</button>
+            <button class="ig-btn ig-btn-outline ig-btn-sm" type="button">Inspect</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <nav class="ig-pagination" aria-label="Pagination">
+      <span>Page <strong>1 / 12</strong></span>
+      <div class="ig-page-nums">
+        <button class="ig-page-btn" type="button" disabled>← Prev</button>
+        <button class="ig-page-btn is-active" type="button">1</button>
+        <button class="ig-page-btn" type="button">2</button>
+        <button class="ig-page-btn" type="button">3</button>
+        <button class="ig-page-btn" type="button">Next →</button>
+      </div>
+    </nav>
+  </main>
+</body>
+</html>

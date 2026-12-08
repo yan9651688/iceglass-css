@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Iceglass — Documentation Template</title>
+  <link rel="stylesheet" href="../dist/iceglass.min.css">
+</head>
+<body>
+  <header class="ig-topbar">
+    <div class="ig-nav-inner">
+      <a class="ig-brand" href="./landing.html">
+        <span class="ig-brand-mark">A</span>
+        <span>Aura <b>Docs</b></span>
+      </a>
+      <nav class="ig-nav" aria-label="Primary">
+        <a href="./landing.html">Workspace</a>
+        <a href="./gallery.html">Gallery</a>
+        <a href="./docs.html" class="is-active">Docs</a>
+      </nav>
+      <div class="ig-tools">
+        <button class="ig-btn ig-btn-outline ig-btn-sm" type="button" onclick="document.documentElement.classList.toggle('dark')">Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="ig-docs-shell">
+    <aside class="ig-toc" aria-label="Table of contents">
+      <div class="ig-toc-title">On This Page</div>
+      <nav>
+        <a href="#install" class="is-active">1. Quick Install</a>
+        <a href="#tokens">2. Design Tokens</a>
+        <a href="#dark-mode">3. Dark Mode</a>
+        <a href="#csp">4. Strict CSP Fragment</a>
+      </nav>
+    </aside>
+
+    <article class="ig-article ig-prose">
+      <span class="ig-pill ig-pill-accent">GUIDE</span>
+      <h1 style="margin-top:12px;">Getting Started</h1>
+      <p>Include a single stylesheet to build calm, responsive landing pages, docs, and galleries.</p>
+
+      <h2 id="install">1. Quick Install</h2>
+      <div class="ig-code">
+        <div class="ig-code-head"><span>HTML</span></div>
+        <pre><code>&lt;link rel="stylesheet" href="./dist/iceglass.min.css"&gt;</code></pre>
+      </div>
+
+      <h2 id="tokens">2. Design Tokens</h2>
+      <p>Override any CSS custom property on <code>:root</code> or set <code>data-ig-accent</code> on <code>&lt;html&gt;</code>.</p>
+      <div class="ig-table-wrap">
+        <table class="ig-table">
+          <thead>
+            <tr><th>Token</th><th>Light</th><th>Dark</th><th>Role</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>--ig-bg</code></td><td>#f7f8ff</td><td>#0f1120</td><td>Page canvas</td></tr>
+            <tr><td><code>--ig-ink</code></td><td>#151633</td><td>#f1f3ff</td><td>Primary text</td></tr>
+            <tr><td><code>--ig-primary</code></td><td>#3354f4</td><td>#637eff</td><td>Brand action</td></tr>
+            <tr><td><code>--ig-accent</code></td><td>#ece8ff</td><td>rgba(124,92,255,.2)</td><td>Lavender tint</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="dark-mode">3. Dark Mode</h2>
+      <div class="ig-callout">
+        Toggle <code>html.dark</code> or <code>data-theme="dark"</code> to switch the entire surface, border, and glow palette cleanly.
+      </div>
+
+      <h2 id="csp">4. Strict CSP Fragment</h2>
+      <p>Need to embed a landing page inside a locked-down SPA? Use the zero-JS scoped fragment in <code>adapters/sub2api-home/</code>.</p>
+    </article>
+  </div>
+</body>
+</html>
